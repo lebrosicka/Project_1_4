@@ -15,6 +15,9 @@ logging.basicConfig(
 )
 log = logging.getLogger("import_f101")
 
+# По умолчанию тот же путь, что у export_f101_to_csv.py (-o out/dm_f101_round_f.csv).
+_DEFAULT_INPUT_CSV = Path("out") / "dm_f101_round_f.csv"
+
 _F101_COLUMNS = (
     "from_date",
     "to_date",
@@ -44,8 +47,11 @@ def main() -> None:
         "-i",
         "--input",
         type=Path,
-        required=True,
-        help="Путь к CSV (с заголовком колонок, разделитель ;)",
+        default=_DEFAULT_INPUT_CSV,
+        help=(
+            "Путь к CSV (заголовок колонок, разделитель ;). "
+            "По умолчанию: out/dm_f101_round_f.csv относительно каталога скрипта."
+        ),
     )
     parser.add_argument(
         "--no-truncate",
